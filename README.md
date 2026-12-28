@@ -36,7 +36,8 @@ HAD outputs continuous values; they are clipped to the valid range of each varia
 
 ### Machine Learning Algorithms
 
-scikit-learn models with default hyperparameters (only `random_state` is set):
+scikit-learn models with default hyperparameters. Only `random_state` is set, and
+`max_iter` of LR and NN is raised to 5000 so that they converge:
 
 - Logistic Regression (LR)
 - Decision Tree (DT)

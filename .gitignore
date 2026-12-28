@@ -33,6 +33,10 @@ configs/experiment.yaml
 # Experiment outputs
 results/*
 figures/*
+notebooks/
+
+# Documentation
+docs/*
 
 # Keep directory structure
 !.gitkeep
