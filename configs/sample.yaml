@@ -1,0 +1,83 @@
+# Sample configuration
+#
+# This file runs the pipeline on the sample data (data/raw/sample/sample_data.csv):
+#   python -m src.preprocessing.preprocess --config configs/sample.yaml
+# To use your own data, copy this file, edit the datasets section and pass
+# your file to every script with --config.
+#
+# Paths are relative to the project root.
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  splits: data/splits
+  had_input: data/had_input
+  had_output: data/had_output   # save HAD outputs here, by hand
+  synthetic: data/synthetic
+  results: results   # results/{data folder}/, e.g. results/sample/
+  figures: figures/sample
+
+# Cross-validation
+split:
+  n_splits: 5
+  random_state: 42
+
+# Machine learning experiments (scikit-learn default hyperparameters)
+experiments:
+  random_state: 42      # for models with randomness and the 1-B split
+  models: [LR, DT, RF, SVM, KNN, NN, NB]
+  metrics: [accuracy, macro_f1]
+  # Target schemes: "original" (scores as they are) is always run;
+  # "grouped" (scores mapped by target_classes) only for datasets that
+  # define target_classes.
+
+# One entry per dataset. The key (here "sample") is the dataset name used in
+# --dataset and in file names. See the Configuration section of README.md.
+datasets:
+  sample:
+    name: Sample data
+    # One file with one row per respondent, under paths.raw (glob patterns
+    # allowed, but exactly one file must match). CSV with a header line, or
+    # Excel (.xlsx) with sheet_name and header_row (0-based row of the column
+    # names). Columns other than the ones named below are ignored.
+    raw_file: sample/sample_data.csv
+    # Optional: use each file matching raw_file (e.g. folder/*.csv) as a
+    # separate dataset named {key}_{file name}, with these same settings
+    # one_dataset_per_file: true
+    # sheet_name: Sheet1
+    # header_row: 0
+    target_column: overall_score
+    feature_columns: [
+      item_1, item_2, item_3, item_4, item_5,
+      item_6, item_7, item_8, item_9, item_10,
+      item_11, item_12, item_13, item_14, item_15,
+    ]
+    # Instead of feature_columns: every column matching a pattern, in file
+    # order (useful when files differ in their number of items)
+    # feature_pattern: item_*
+    # Valid response codes [min, max]; any other value is an error.
+    # score_offset is added to convert codes to scores (e.g. -1 for 1-11 -> 0-10).
+    # HAD outputs are clipped to these ranges and rounded half up.
+    target_valid_range: [1, 4]
+    target_score_offset: 0
+    feature_valid_range: [0, 2]
+    feature_score_offset: 0
+    # Optional cleaning (default false):
+    # drop_invalid_rows: true   # drop rows with a missing or out-of-range
+    #                           # value instead of stopping with an error
+    # drop_duplicates: true     # drop rows identical in key_columns, target
+    #                           # and features
+    # key_columns: [user_id]    # columns that tell records apart (e.g. IDs)
+    # Optional: values of this column may contain unquoted commas (e.g. a
+    # price "1,438"); they are removed
+    # unquoted_comma_column: price
+    # Optional: new names of feature columns, {old: new}
+    # rename: {item_1: q1}
+    # Optional: stratified random sample (by target) for large datasets
+    # sample_size: 10000
+    # sample_random_state: 42
+    # Optional: also run the "grouped" scheme with these classes; every
+    # score must appear in exactly one class.
+    # target_classes:
+    #   - [1, 2]
+    #   - [3, 4]
