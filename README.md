@@ -71,7 +71,7 @@ scikit-learn models with default hyperparameters (only `random_state` is set):
 
 ```bash
 # Get the code
-git clone <repository-url> synthetic-data-sim
+git clone https://github.com/yuta-wakui/synthetic-data-sim.git
 cd synthetic-data-sim
 
 # Create and activate the environment
